@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /home/kresler/Documents/Portfolio/public/images)",
+      "Bash(cp \"/home/kresler/Documents/Portfolio/WhatsApp Image 2026-05-10 at 12.59.17 AM.jpeg\" /home/kresler/Documents/Portfolio/public/images/mayank-profile.jpg)",
+      "Bash(cp \"/home/kresler/Documents/Portfolio/WhatsApp Image 2026-04-28 at 2.43.48 PM.jpeg\" /home/kresler/Documents/Portfolio/public/images/sci-2026-presentation.jpg)",
+      "Bash(cp \"/home/kresler/Documents/Portfolio/WhatsApp Image 2026-04-28 at 2.43.48 PM \\(1\\).jpeg\" /home/kresler/Documents/Portfolio/public/images/sci-2026-group.jpg)",
+      "Bash(cp \"/home/kresler/Documents/Portfolio/WhatsApp Image 2026-04-29 at 8.56.41 AM.jpeg\" /home/kresler/Documents/Portfolio/public/images/sci-2026-certificates.jpg)",
+      "Bash(pnpm install *)",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(pnpm approve-builds *)",
+      "Bash(cat)",
+      "Bash(python3 /tmp/og_gen.py)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm dev *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' http://localhost:3001__TRACKED_VAR__)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
