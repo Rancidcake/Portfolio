@@ -134,7 +134,7 @@ export default function EditChatbot() {
           {messages.length === 0 && (
             <div className="text-center mt-16">
               <p className="font-mono text-xs text-ash">Describe a change to <span className="text-amber">{selectedFile}</span></p>
-              <p className="font-mono text-xs text-ash/50 mt-1">e.g. "Update the tagline in hero.json to say X"</p>
+              <p className="font-mono text-xs text-ash/50 mt-1">e.g. &quot;Update the tagline in hero.json to say X&quot;</p>
             </div>
           )}
           {messages.map((msg, i) => (
