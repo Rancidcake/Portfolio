@@ -11,22 +11,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void:   '#0A0A14',
-        paper:  '#F0EBE0',
-        soviet: '#C1121F',
+        void:   '#111111',
+        paper:  '#F4F0E6',
+        soviet: '#E52E2D',
+        ink:    '#000000',
         gold:   '#C9A227',
-        steel:  '#1B2A45',
+        amber:  '#E8B547',
+        steel:  '#333333',
         ash:    '#8A8A8A',
         glow:   '#FF2233',
-        surface: '#0F0F1E',
-        border:  '#1E1E35',
+        surface: '#1A1A1A',
+        border:  '#000000',
         'ink-light': '#D4CFC8',
       },
       fontFamily: {
-        russo:     ['var(--font-russo)', 'sans-serif'],
-        cormorant: ['var(--font-cormorant)', 'serif'],
-        inter:     ['var(--font-inter)', 'sans-serif'],
-        mono:      ['var(--font-jetbrains)', 'monospace'],
+        sans:  ['var(--font-ibm-plex-sans)', 'system-ui', 'sans-serif'],
+        mono:  ['var(--font-ibm-plex-mono)', 'monospace'],
+        display: ['var(--font-bebas-neue)', 'sans-serif'],
       },
       backgroundImage: {
         'constructivist-grid': `
@@ -34,15 +35,15 @@ const config: Config = {
             0deg,
             transparent,
             transparent 39px,
-            rgba(193,18,31,0.06) 39px,
-            rgba(193,18,31,0.06) 40px
+            rgba(229,46,45,0.1) 39px,
+            rgba(229,46,45,0.1) 40px
           ),
           repeating-linear-gradient(
             90deg,
             transparent,
             transparent 39px,
-            rgba(193,18,31,0.06) 39px,
-            rgba(193,18,31,0.06) 40px
+            rgba(229,46,45,0.1) 39px,
+            rgba(229,46,45,0.1) 40px
           )
         `,
         'scanline': `repeating-linear-gradient(
@@ -55,27 +56,33 @@ const config: Config = {
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease forwards',
-        'counter': 'counter 2s ease-out forwards',
+        'ticker': 'ticker 30s linear infinite',
         'tilt': 'tilt 0.3s ease',
+        'pulse-slow': 'pulse 3s ease-in-out infinite',
       },
       keyframes: {
         fadeUp: {
           '0%': { opacity: '0', transform: 'translateY(24px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        ticker: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
       perspective: {
         '500': '500px',
+        '800': '800px',
         '1000': '1000px',
       },
       typography: {
         invert: {
           css: {
             '--tw-prose-body': '#D4CFC8',
-            '--tw-prose-headings': '#F0EBE0',
-            '--tw-prose-links': '#C1121F',
-            '--tw-prose-code': '#C9A227',
-            '--tw-prose-pre-bg': '#0F0F1E',
+            '--tw-prose-headings': '#F4F0E6',
+            '--tw-prose-links': '#E52E2D',
+            '--tw-prose-code': '#E8B547',
+            '--tw-prose-pre-bg': '#1A1A1A',
           },
         },
       },

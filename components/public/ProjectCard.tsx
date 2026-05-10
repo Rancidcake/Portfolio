@@ -1,63 +1,67 @@
 import Link from 'next/link'
 import Badge from '@/components/ui/Badge'
-import type { ProjectRow } from '@/lib/supabase/database.types'
+import type { Project } from '@/lib/schemas'
 
-export default function ProjectCard({ project }: { project: ProjectRow }) {
+export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="card-3d-wrap h-full">
-      <div className="card-3d bg-[var(--card-bg)] border border-[var(--border-color)] p-6 h-full flex flex-col relative overflow-hidden group">
-        {/* Top accent */}
-        <div className="absolute top-0 left-0 right-0 h-0.5 bg-soviet group-hover:bg-gold transition-colors" />
+    <div className="h-full">
+      <div className="bg-paper border-4 border-ink p-6 h-full flex flex-col relative overflow-hidden group shadow-[8px_8px_0px_0px_#000000] hover:shadow-[12px_12px_0px_0px_#E52E2D] hover:-translate-y-1 hover:-translate-x-1 transition-all">
+        <div className="absolute top-0 left-0 right-0 h-2 bg-ink group-hover:bg-soviet transition-colors" />
 
-        {/* Featured indicator */}
+        {/* Featured Badge */}
         {project.featured && (
-          <div className="absolute top-3 right-3">
-            <Badge variant="gold">FEATURED</Badge>
+          <div className="absolute top-4 right-4">
+            <span className="bg-soviet text-paper font-display text-lg uppercase px-3 py-1 border-2 border-ink shadow-[4px_4px_0px_0px_#000000]">
+              FEATURED
+            </span>
           </div>
         )}
 
-        <div className="flex-1">
-          <div className="flex flex-wrap gap-2 mb-3">
-            {project.tags?.map(t => (
-              <Badge key={t} variant="ghost">{t}</Badge>
+        <div className="flex-1 mt-6">
+          <div className="flex flex-wrap gap-2 mb-4">
+            {project.tags?.map(c => (
+              <span key={c} className="font-mono font-bold text-xs text-ink border-2 border-ink px-2 py-1 uppercase tracking-widest bg-paper group-hover:bg-ink group-hover:text-paper transition-colors">
+                {c}
+              </span>
             ))}
           </div>
 
-          <Link href={`/projects/${project.slug}`}>
-            <h3 className="font-russo text-lg uppercase tracking-wide text-[var(--fg)] group-hover:text-soviet transition-colors mb-2">
+          <Link href={`/projects/${project.slug}`} className="block group/link">
+            <h3 className="font-display text-4xl uppercase tracking-wide text-ink group-hover/link:text-soviet transition-colors mb-2 leading-none">
               {project.title}
             </h3>
           </Link>
+          
+          <p className="font-sans font-bold text-lg text-ink mb-4 leading-snug">{project.tagline}</p>
 
-          {project.tagline && (
-            <p className="font-cormorant italic text-base text-gold mb-3">{project.tagline}</p>
-          )}
-
-          <p className="font-inter text-sm text-ash leading-relaxed mb-4">
-            {project.body_md.replace(/[#*`[\]\n]/g, ' ').trim().slice(0, 200)}…
+          <p className="font-sans text-base text-ink leading-relaxed mb-6">
+            {project.body_md?.replace(/[#*`[\]\n]/g, ' ').trim().substring(0, 160)}...
           </p>
 
-          <div className="flex flex-wrap gap-1.5 mb-4">
+          <div className="flex flex-wrap gap-2 mb-6">
             {project.tech_stack?.slice(0, 6).map(t => (
-              <span key={t} className="font-mono text-xs text-gold/70 border border-gold/20 px-1.5 py-0.5">{t}</span>
+              <span key={t} className="font-mono text-xs text-ink border-2 border-ink px-2 py-1 uppercase bg-paper shadow-[2px_2px_0px_0px_#000000]">
+                {t}
+              </span>
             ))}
           </div>
         </div>
 
-        <div className="flex items-center gap-4 pt-4 border-t border-[var(--border-color)]">
-          <Link href={`/projects/${project.slug}`} className="font-mono text-xs text-soviet hover:text-glow">
+        {/* Links */}
+        <div className="flex items-center gap-4 pt-4 border-t-4 border-ink">
+          <Link href={`/projects/${project.slug}`} className="font-display text-2xl text-soviet hover:text-ink transition-colors uppercase">
             DETAILS →
           </Link>
           {project.repo_url && (
             <a href={project.repo_url} target="_blank" rel="noopener noreferrer"
-              className="font-mono text-xs text-ash hover:text-[var(--fg)]">
-              REPO ↗
+              className="font-mono font-bold text-sm text-ink hover:text-soviet transition-colors uppercase">
+              [GITHUB]
             </a>
           )}
           {project.demo_url && (
             <a href={project.demo_url} target="_blank" rel="noopener noreferrer"
-              className="font-mono text-xs text-ash hover:text-gold">
-              DEMO ↗
+              className="font-mono font-bold text-sm text-ink hover:text-soviet transition-colors uppercase">
+              [LIVE DEMO]
             </a>
           )}
         </div>

@@ -50,10 +50,10 @@ export default function VisitorChatWidget() {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
       {open && (
-        <div className="w-80 md:w-96 flex flex-col border border-[var(--border-color)] bg-[var(--bg)] shadow-2xl max-h-[500px]">
-          <div className="border-b border-[var(--border-color)] px-4 py-3 flex items-center justify-between bg-[var(--surface)]">
+        <div className="w-80 md:w-96 flex flex-col border border-border bg-void shadow-2xl max-h-[500px]">
+          <div className="border-b border-border px-4 py-3 flex items-center justify-between bg-surface">
             <div>
-              <p className="font-russo text-xs uppercase text-soviet tracking-widest">ASK ABOUT MAYANK</p>
+              <p className="font-sans font-medium text-xs uppercase text-soviet tracking-widest">ASK ABOUT MAYANK</p>
               <p className="font-mono text-xs text-ash">AI Assistant</p>
             </div>
             <button onClick={() => setOpen(false)} className="font-mono text-ash hover:text-soviet text-lg leading-none">×</button>
@@ -62,10 +62,10 @@ export default function VisitorChatWidget() {
           <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[200px]">
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] text-xs px-3 py-2 leading-relaxed ${
+                <div className={`max-w-[85%] text-xs px-3 py-2 leading-relaxed font-sans ${
                   msg.role === 'user'
-                    ? 'bg-soviet text-paper font-inter'
-                    : 'bg-[var(--card-bg)] border border-[var(--border-color)] text-[var(--fg)] font-inter'
+                    ? 'bg-soviet text-paper'
+                    : 'bg-surface border border-border text-paper/80'
                 }`}>
                   {msg.role === 'assistant' && <span className="font-mono text-soviet mr-1">&gt;</span>}
                   {msg.content}
@@ -74,7 +74,7 @@ export default function VisitorChatWidget() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="bg-[var(--card-bg)] border border-[var(--border-color)] px-3 py-2">
+                <div className="bg-surface border border-border px-3 py-2">
                   <span className="font-mono text-xs text-ash animate-pulse">&gt; …</span>
                 </div>
               </div>
@@ -82,13 +82,13 @@ export default function VisitorChatWidget() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="border-t border-[var(--border-color)] p-3 flex gap-2">
+          <div className="border-t border-border p-3 flex gap-2">
             <input
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKey}
               placeholder="Ask something…"
-              className="flex-1 bg-transparent font-inter text-xs text-[var(--fg)] placeholder:text-ash focus:outline-none"
+              className="flex-1 bg-transparent font-mono text-xs text-paper placeholder:text-ash focus:outline-none"
             />
             <button
               onClick={send}
@@ -103,7 +103,7 @@ export default function VisitorChatWidget() {
 
       <button
         onClick={() => setOpen(!open)}
-        className="bg-soviet text-paper font-russo text-xs uppercase tracking-widest px-4 py-2.5 hover:bg-glow transition-colors flex items-center gap-2"
+        className="bg-soviet text-paper font-sans font-medium text-xs uppercase tracking-widest px-4 py-2.5 hover:bg-glow transition-colors flex items-center gap-2"
         aria-label="Open chat"
       >
         <span className="text-base leading-none">◎</span>

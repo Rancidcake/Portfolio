@@ -1,126 +1,55 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import Badge from '@/components/ui/Badge'
+import { getProfile, getAchievements } from '@/lib/content'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 export const metadata: Metadata = {
   title: 'About',
   description: 'Learn about Mayank Hete — final-year CS engineer at SIT Pune specializing in Agentic AI, Post-Quantum Cryptography, and ML governance.',
 }
 
-const skills = {
-  'Programming': ['Python', 'C', 'C++', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'Go', 'Shell Scripting'],
-  'AI / ML': ['Large Language Models', 'Agentic AI', 'RAG', 'NLP', 'Prompt Engineering', 'Fine-tuning', 'Hugging Face'],
-  'AI Frameworks': ['LangChain', 'LangGraph', 'LlamaIndex', 'CrewAI', 'AutoGen', 'MCP', 'Multi-Agent Orchestration'],
-  'Vector DBs': ['FAISS', 'ChromaDB', 'Pinecone'],
-  'Post-Quantum': ['CRYSTALS-Kyber', 'CRYSTALS-Dilithium', 'Lattice KEM', 'liboqs', 'QUIC', 'mTLS', 'NIST PQC'],
-  'Cloud & Infra': ['Docker', 'AWS (EC2, CloudWatch)', 'GCP', 'Redis', 'PostgreSQL', 'FastAPI', 'Firebase', 'WebSocket'],
-  'Domain': ['Basel III Pillar-2', 'EU AI Act', 'Indian Legal Systems', 'Telecom Security'],
-}
+export const revalidate = 3600
 
-const achievements = [
-  {
-    title: '1st Rank — PBL-2, CS Department',
-    org: 'Symbiosis Institute of Technology, Pune',
-    year: '2025',
-    detail: 'Group 61 (Anshul Mandekar, Avi Gupta, Aman Vats, Mayank Hete) — judged #1 by industry experts across the entire CS department.',
-    image: '/images/pbl-first-rank.jpg',
-  },
-  {
-    title: 'Top 10 Finalist',
-    org: 'TrackShift Hackathon, Plaksha University',
-    year: '2025',
-    detail: 'Selected among top 10 teams nationally.',
-    image: null,
-  },
-  {
-    title: 'Organizing Committee — ProTech 2026',
-    org: 'SIT Pune',
-    year: '2026',
-    detail: 'Built RBAC judging system in Firestore + JavaScript; managed 700+ participants across 300+ teams.',
-    image: null,
-  },
-  {
-    title: 'Cybersecurity Coordinator',
-    org: 'ACM SITP Chapter, SIT Pune',
-    year: '2025',
-    detail: 'Led cybersecurity initiatives for the ACM student chapter.',
-    image: null,
-  },
-  {
-    title: 'Design & Media Coordinator',
-    org: 'Google Developer Student Clubs, SIT Pune',
-    year: '2024–2025',
-    detail: 'Coordinated design and media for 500+ member GDSC chapter.',
-    image: null,
-  },
-  {
-    title: 'Top 5 — Microsoft Copilot Challenge',
-    org: 'SIT Pune',
-    year: '2024',
-    detail: 'Placed top 5 at the Microsoft Copilot Challenge.',
-    image: null,
-  },
-]
+export default async function AboutPage() {
+  const [profile, achievements] = await Promise.all([getProfile(), getAchievements()])
 
-const certifications = [
-  { name: 'LangChain Academy: Introduction to LangChain', year: '2026' },
-  { name: 'Full Stack Generative & Agentic AI — Udemy (32.5 hrs)', year: '2026' },
-  { name: 'Cloud Computing Fundamentals — IBM SkillsBuild', year: '2026' },
-]
-
-export default function AboutPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-16">
+    <div className="max-w-7xl mx-auto px-4 py-32">
       {/* Header */}
-      <div className="border-b border-[var(--border-color)] pb-12 mb-12">
-        <p className="font-mono text-xs text-soviet uppercase tracking-widest mb-4">// ABOUT</p>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+      <div className="border-4 border-ink bg-paper shadow-[8px_8px_0px_0px_#000000] p-8 md:p-12 mb-16 relative">
+        <p className="font-mono text-xl font-bold text-ink bg-paper inline-block px-3 py-1 uppercase tracking-widest mb-6 border-4 border-ink absolute -top-5 left-8 shadow-[4px_4px_0px_0px_#E52E2D]">// ABOUT</p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mt-4">
           <div className="lg:col-span-2">
-            <h1 className="font-russo text-5xl md:text-6xl uppercase tracking-tight text-[var(--fg)] mb-2">
+            <h1 className="font-display text-6xl md:text-8xl uppercase tracking-tight text-ink mb-2 leading-none">
               MAYANK<br />
-              <span className="text-soviet">HETE</span>
+              <span className="text-soviet drop-shadow-[4px_4px_0px_#000000]">HETE</span>
             </h1>
-            <p className="font-cormorant italic text-xl text-gold mb-6">
-              Final-year Computer Science Engineer · Researcher · Builder
+            <p className="font-mono text-2xl font-bold text-ink mb-8 border-l-8 border-soviet pl-4">
+              {profile.tagline}
             </p>
-            <div className="space-y-4 font-inter text-base text-[var(--ink-light)] leading-relaxed">
-              <p>
-                I&apos;m a final-year B.Tech Computer Science student at Symbiosis Institute of Technology,
-                Pune (CGPA: 7.89/10), working at the intersection of Agentic AI, Post-Quantum Cryptography,
-                and ML governance.
-              </p>
-              <p>
-                My research focuses on quantum-resistant communications and multi-agent LLM systems.
-                I&apos;ve published three SCI-indexed conference papers at SCI 2026 (Swinburne University, Vietnam, April 2026)
-                — on adaptive PQC key-encapsulation over multipath QUIC, LLM-based courtroom simulation for Indian civil law,
-                and GAN architectures for urban digital twins.
-              </p>
-              <p>
-                Currently I&apos;m building <span className="font-mono text-soviet">PIZDA</span> — a Policy Intelligence for
-                Zero-Trust Decision Automation system — an AI governance control plane that intercepts every LLM request
-                to enforce EU AI Act, GDPR, and data sovereignty policies.
-              </p>
-              <p>
-                I&apos;m seeking research internships and AI/ML engineering roles in security-focused or LLM-driven product teams.
-                My work spans agentic pipelines, PQC authentication systems, legal AI, and financial explainability.
-              </p>
+            <div className="font-sans text-xl font-bold text-ink leading-relaxed prose prose-lg prose-p:text-ink prose-strong:text-soviet prose-a:text-soviet prose-a:underline max-w-none">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {profile.bio_long}
+              </ReactMarkdown>
             </div>
           </div>
 
-          <div className="relative">
-            <div className="absolute -top-3 -left-3 w-full h-full border border-soviet/30" />
-            <div className="relative overflow-hidden">
+          <div className="relative border-8 border-ink shadow-[16px_16px_0px_0px_#E52E2D] rotate-2 hover:rotate-0 transition-all bg-paper">
+            <div className="relative overflow-hidden halftone">
               <Image
-                src="/images/mayank-profile.jpg"
+                src="/images/hero/mayank-profile.jpg"
                 alt="Mayank Hete"
                 width={400}
                 height={480}
-                className="object-cover object-top w-full"
+                className="object-cover object-top w-full grayscale contrast-125"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-void/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-soviet mix-blend-multiply opacity-50 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
-                <p className="font-mono text-xs text-soviet">Hanoi, Vietnam · SCI 2026</p>
+                <p className="font-display text-2xl text-paper tracking-widest bg-ink inline-block px-2">Hanoi, Vietnam · SCI 2026</p>
               </div>
             </div>
           </div>
@@ -129,58 +58,52 @@ export default function AboutPage() {
 
       {/* Contact & Education */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
-        <div>
-          <h2 className="section-heading font-russo text-xl uppercase tracking-widest mb-6">Contact</h2>
-          <div className="space-y-2 font-mono text-sm">
+        <div className="bg-ink p-8 border-4 border-paper shadow-[8px_8px_0px_0px_#E52E2D]">
+          <h2 className="font-display text-4xl text-paper uppercase tracking-widest mb-8 border-b-4 border-paper pb-2">Contact</h2>
+          <div className="space-y-4 font-mono text-lg font-bold">
             {[
-              { label: 'Email', value: 'mayankrajeshhete@gmail.com', href: 'mailto:mayankrajeshhete@gmail.com' },
-              { label: 'Phone', value: '+91 96575 88763', href: 'tel:+919657588763' },
-              { label: 'LinkedIn', value: 'linkedin.com/in/mayankhete', href: 'https://linkedin.com/in/mayankhete' },
-              { label: 'GitHub', value: 'github.com/Rancidcake', href: 'https://github.com/Rancidcake' },
-              { label: 'Location', value: 'Pune, India', href: null },
+              { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+              ...(profile.phone ? [{ label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` }] : []),
+              ...(profile.linkedin ? [{ label: 'LinkedIn', value: profile.linkedin, href: `https://${profile.linkedin}` }] : []),
+              { label: 'GitHub', value: profile.github.replace('https://', ''), href: profile.github },
+              { label: 'Location', value: profile.location, href: null },
             ].map(({ label, value, href }) => (
-              <div key={label} className="flex gap-4">
-                <span className="text-ash w-20 shrink-0">{label}</span>
+              <div key={label} className="flex gap-4 items-center">
+                <span className="text-paper w-24 shrink-0 bg-soviet px-2 py-1 border-2 border-paper text-center">{label}</span>
                 {href ? (
                   <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
-                    className="text-soviet hover:text-glow">
+                    className="text-paper hover:text-soviet transition-colors underline decoration-2 underline-offset-4">
                     {value}
                   </a>
                 ) : (
-                  <span className="text-[var(--fg)]">{value}</span>
+                  <span className="text-paper">{value}</span>
                 )}
               </div>
             ))}
           </div>
         </div>
-        <div>
-          <h2 className="section-heading font-russo text-xl uppercase tracking-widest mb-6">Education</h2>
-          <div className="border-l-2 border-soviet pl-5">
-            <p className="font-russo text-base uppercase text-[var(--fg)]">B.Tech — Computer Science & Engineering</p>
-            <p className="font-cormorant italic text-gold text-lg">Symbiosis Institute of Technology, Pune</p>
-            <p className="font-mono text-xs text-ash mt-1">Expected April 2027 · CGPA: 7.89/10</p>
-            <div className="mt-3">
-              <p className="font-mono text-xs text-ash uppercase tracking-wider mb-2">Relevant Coursework</p>
-              <div className="flex flex-wrap gap-2">
-                {['Cryptography', 'Network Security', 'Data Analytics', 'DBMS', 'Systems Programming'].map(c => (
-                  <Badge key={c} variant="ghost">{c}</Badge>
-                ))}
-              </div>
-            </div>
+        <div className="bg-paper border-4 border-ink p-8 shadow-[8px_8px_0px_0px_#000000]">
+          <h2 className="font-display text-4xl text-ink uppercase tracking-widest mb-8 border-b-4 border-ink pb-2">Education</h2>
+          <div className="border-l-8 border-soviet pl-6">
+            <p className="font-display text-4xl uppercase text-ink leading-none mb-2">{profile.education.degree}</p>
+            <p className="font-mono text-xl font-bold text-ink bg-soviet text-paper inline-block px-2 mb-2">{profile.education.institution}</p>
+            <p className="font-mono text-lg font-bold text-ink mt-2">Expected: {profile.education.expected} · CGPA: {profile.education.cgpa}</p>
           </div>
         </div>
       </div>
 
       {/* Skills */}
       <div className="mb-16">
-        <h2 className="section-heading font-russo text-2xl uppercase tracking-widest mb-8">Technical Skills</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {Object.entries(skills).map(([category, items]) => (
-            <div key={category} className="bg-[var(--card-bg)] border border-[var(--border-color)] p-5">
-              <p className="font-mono text-xs text-soviet uppercase tracking-widest mb-3">{category}</p>
+        <h2 className="font-display text-5xl uppercase tracking-widest mb-8 text-ink border-b-8 border-ink pb-2 inline-block">Technical Skills</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          {Object.entries(profile.skills).map(([category, items]) => (
+            <div key={category} className="bg-paper border-4 border-ink p-6 shadow-[8px_8px_0px_0px_#000000]">
+              <p className="font-display text-3xl text-soviet uppercase tracking-widest mb-4">{category}</p>
               <div className="flex flex-wrap gap-2">
                 {items.map(skill => (
-                  <Badge key={skill} variant="ghost">{skill}</Badge>
+                  <span key={skill} className="font-mono font-bold text-sm text-ink border-2 border-ink px-2 py-1 uppercase bg-paper hover:bg-ink hover:text-paper transition-colors cursor-default shadow-[2px_2px_0px_0px_#E52E2D]">
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>
@@ -190,27 +113,28 @@ export default function AboutPage() {
 
       {/* Achievements */}
       <div className="mb-16">
-        <h2 className="section-heading font-russo text-2xl uppercase tracking-widest mb-8">
+        <h2 className="font-display text-5xl uppercase tracking-widest mb-8 text-ink border-b-8 border-ink pb-2 inline-block">
           Leadership & Achievements
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {achievements.map((a, i) => (
-            <div key={i} className="bg-[var(--card-bg)] border border-[var(--border-color)] p-6 relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-1 h-full bg-soviet" />
+            <div key={a.id} className="bg-ink border-4 border-paper p-8 relative overflow-hidden shadow-[8px_8px_0px_0px_#E52E2D] hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all">
+              <div className="absolute top-0 left-0 w-2 h-full bg-soviet" />
               <div className="pl-4">
-                <div className="flex items-start justify-between gap-2 mb-1">
-                  <p className="font-russo text-sm uppercase tracking-wide text-[var(--fg)]">{a.title}</p>
-                  <Badge variant="gold">{a.year}</Badge>
+                <div className="flex items-start justify-between gap-2 mb-4">
+                  <p className="font-display text-2xl text-paper mb-1">№ {String(i + 1).padStart(2, '0')}</p>
+                  <span className="bg-soviet text-paper font-display text-xl px-3 py-1 border-2 border-paper">{a.year}</span>
                 </div>
-                <p className="font-mono text-xs text-soviet mb-2">{a.org}</p>
-                <p className="font-inter text-sm text-ash">{a.detail}</p>
+                <p className="font-display text-4xl uppercase tracking-wide text-paper mb-2 leading-none">{a.title}</p>
+                <p className="font-mono text-lg font-bold text-soviet mb-4 uppercase">{a.subtitle}</p>
+                <p className="font-sans text-lg font-bold text-paper leading-relaxed">{a.description_md.replace(/\*\*/g, '').split('\n')[0]}</p>
                 {a.image && (
-                  <div className="mt-4 relative h-48 overflow-hidden border border-[var(--border-color)]">
+                  <div className="mt-6 relative h-56 overflow-hidden border-4 border-paper">
                     <Image
                       src={a.image}
                       alt={a.title}
                       fill
-                      className="object-contain bg-void"
+                      className="object-contain bg-ink p-2"
                     />
                   </div>
                 )}
@@ -221,17 +145,22 @@ export default function AboutPage() {
       </div>
 
       {/* Certifications */}
-      <div>
-        <h2 className="section-heading font-russo text-2xl uppercase tracking-widest mb-8">Certifications</h2>
-        <div className="space-y-3">
-          {certifications.map((c, i) => (
-            <div key={i} className="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
-              <p className="font-inter text-sm text-[var(--fg)]">{c.name}</p>
-              <Badge variant="ghost">{c.year}</Badge>
-            </div>
-          ))}
+      {profile.certifications.length > 0 && (
+        <div>
+          <h2 className="font-display text-5xl uppercase tracking-widest mb-8 text-ink border-b-8 border-ink pb-2 inline-block">Certifications</h2>
+          <div className="space-y-4">
+            {profile.certifications.map((c, i) => (
+              <div key={i} className="flex items-center justify-between border-4 border-ink bg-paper p-6 shadow-[4px_4px_0px_0px_#000000] hover:bg-ink hover:text-paper group transition-colors">
+                <div>
+                  <p className="font-display text-3xl text-ink group-hover:text-paper">{c.name}</p>
+                  <p className="font-mono font-bold text-sm text-soviet mt-1">{c.issuer}</p>
+                </div>
+                <span className="font-display text-2xl bg-soviet text-paper px-4 py-1 border-2 border-ink group-hover:border-paper">{c.year}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

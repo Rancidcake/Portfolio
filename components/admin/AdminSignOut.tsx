@@ -1,18 +1,18 @@
 'use client'
-import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 
 export default function AdminSignOut() {
   const router = useRouter()
-  async function signOut() {
-    const supabase = createClient()
-    await supabase.auth.signOut()
+
+  async function handleSignOut() {
+    await fetch('/api/admin/auth/logout', { method: 'POST' })
     router.push('/admin/login')
   }
+
   return (
     <button
-      onClick={signOut}
-      className="font-mono text-xs text-ash hover:text-soviet uppercase tracking-wider w-full text-left"
+      onClick={handleSignOut}
+      className="font-mono text-xs text-ash hover:text-soviet transition-colors uppercase tracking-wider"
     >
       SIGN OUT
     </button>

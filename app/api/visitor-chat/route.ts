@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { readFileSync, existsSync } from 'fs'
-import { join } from 'path'
+import { getProfile, getProjects, getPublications } from '@/lib/content'
 import { groq, GROQ_MODEL, VISITOR_SYSTEM_PROMPT } from '@/lib/groq'
 import { VisitorChatRequestSchema } from '@/lib/schemas'
 
@@ -21,20 +20,30 @@ function checkRateLimit(ip: string): boolean {
   return true
 }
 
-function getContext(): string {
-  const contextPath = join(process.cwd(), 'data', 'context.md')
-  if (existsSync(contextPath)) {
-    return readFileSync(contextPath, 'utf-8')
-  }
-  return `Mayank Hete is a final-year B.Tech Computer Science student at Symbiosis Institute of Technology, Pune (CGPA: 7.89/10).
-He specializes in Agentic AI, Post-Quantum Cryptography (PQC), and ML governance.
-He has 3 SCI-indexed papers published at SCI 2026 (Swinburne University, Vietnam, April 2026):
-1. Adaptive PQC Key-Encapsulation for High-Reliability Multipath QUIC Telemetry
-2. LLM-Based Courtroom Simulation for Indian Civil Law Cases
-3. GANs in Urban Digital Twins: Systematic Review and Architecture for Policy Simulation
-He built PIZDA (AI governance control plane), PQC-TLS Authentication System, NyayaAI (16-agent legal pipeline), and Finveritas (explainable financial analytics).
-He interned at RatibPal as a Software Engineering Intern (June 2025 – December 2025).
-Contact: mayankrajeshhete@gmail.com | linkedin.com/in/mayankhete | github.com/Rancidcake`
+async function buildContext(): Promise<string> {
+  const [profile, projects, publications] = await Promise.all([
+    getProfile(),
+    getProjects(),
+    getPublications(),
+  ])
+
+  return `Name: ${profile.name}
+Role: ${profile.role}
+Location: ${profile.location}
+Email: ${profile.email}
+GitHub: ${profile.github}
+Bio: ${profile.bio_short}
+Education: ${profile.education.degree} in ${profile.education.field} at ${profile.education.institution} (CGPA: ${profile.education.cgpa}/10, graduating ${profile.education.graduation_year})
+
+Projects:
+${projects.map(p => `- ${p.title}: ${p.tagline}`).join('\n')}
+
+Publications (${publications.length} papers at SCI 2026, Swinburne University, Hanoi Vietnam, April 2026):
+${publications.map(p => `- ${p.title}`).join('\n')}
+
+Skills: ${Object.entries(profile.skills).map(([k, v]) => `${k}: ${v.join(', ')}`).join(' | ')}
+
+Seeking: ${profile.seeking.join(', ')}`
 }
 
 export async function POST(req: NextRequest) {
@@ -52,7 +61,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { messages } = result.data
-  const context = getContext()
+  const context = await buildContext()
 
   try {
     const completion = await groq.chat.completions.create({

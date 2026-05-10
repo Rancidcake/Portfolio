@@ -14,70 +14,76 @@ const socials = [
 
 export default function ContactPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-16">
-      <p className="font-mono text-xs text-soviet uppercase tracking-widest mb-4">// CONTACT</p>
-      <h1 className="font-russo text-5xl uppercase tracking-tight text-[var(--fg)] mb-3">
-        GET IN <span className="text-soviet">TOUCH</span>
-      </h1>
-      <p className="font-cormorant italic text-xl text-gold mb-12">
-        Open to research internships and AI/ML engineering opportunities
-      </p>
+    <div className="max-w-7xl mx-auto px-4 py-32">
+      <div className="border-8 border-ink bg-paper shadow-[16px_16px_0px_0px_#000000] p-8 md:p-12 relative overflow-hidden">
+        {/* Header decoration */}
+        <div className="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
+          <div className="w-full h-full" style={{ background: 'repeating-linear-gradient(45deg, #E52E2D, #E52E2D 10px, transparent 10px, transparent 20px)' }} />
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        {socials.map(({ label, value, href, icon }) => (
-          <a
-            key={label}
-            href={href}
-            target={href.startsWith('http') ? '_blank' : undefined}
-            rel="noopener noreferrer"
-            className="group border border-[var(--border-color)] p-6 flex items-center gap-5 hover:border-soviet transition-colors bg-[var(--card-bg)] card-3d"
-          >
-            <div className="w-12 h-12 border border-soviet flex items-center justify-center font-russo text-sm text-soviet group-hover:bg-soviet group-hover:text-paper transition-colors shrink-0">
-              {icon}
-            </div>
-            <div>
-              <p className="font-mono text-xs text-ash uppercase tracking-wider mb-1">{label}</p>
-              <p className="font-inter text-sm text-[var(--fg)] group-hover:text-soviet transition-colors break-all">
-                {value}
-              </p>
-            </div>
-          </a>
-        ))}
-      </div>
-
-      {/* Direct email form (mailto) */}
-      <div className="border border-[var(--border-color)] p-8 relative overflow-hidden">
-        <div className="absolute inset-y-0 right-0 w-24 opacity-5"
-          style={{ background: 'repeating-linear-gradient(-45deg, transparent, transparent 8px, #C1121F 8px, #C1121F 10px)' }}
-        />
-        <h2 className="font-russo text-2xl uppercase tracking-wider text-[var(--fg)] mb-2">
-          Send a Message
-        </h2>
-        <p className="font-inter text-sm text-ash mb-6">
-          Prefer email? Click below to compose directly in your mail client.
+        <p className="font-mono text-xl font-bold text-paper bg-soviet inline-block px-3 py-1 uppercase tracking-widest mb-8 border-4 border-ink shadow-[4px_4px_0px_0px_#000000]">
+          // CONNECT_PROTOCOL
         </p>
-        <a
-          href="mailto:mayankrajeshhete@gmail.com?subject=Opportunity%20%7C%20Portfolio&body=Hi%20Mayank%2C%0A%0A"
-          className="bg-soviet text-paper font-russo text-sm uppercase tracking-widest px-8 py-4 hover:bg-glow transition-colors inline-block"
-        >
-          COMPOSE EMAIL ↗
-        </a>
 
-        <div className="mt-10 pt-8 border-t border-[var(--border-color)]">
-          <p className="font-mono text-xs text-ash uppercase tracking-wider mb-4">Currently seeking</p>
-          <ul className="space-y-2">
-            {[
-              'Research internships in AI/ML security',
-              'AI/ML engineering roles at LLM-driven product teams',
-              'PQC and quantum-security collaborations',
-              'Open-source contributions and research partnerships',
-            ].map(item => (
-              <li key={item} className="flex items-start gap-2 font-inter text-sm text-[var(--ink-light)]">
-                <span className="text-soviet mt-0.5">▶</span>
-                {item}
-              </li>
-            ))}
-          </ul>
+        <h1 className="font-display text-6xl md:text-[8rem] uppercase tracking-tighter text-ink mb-12 leading-[0.85]">
+          GET IN <br />
+          <span className="text-soviet drop-shadow-[4px_4px_0px_#000000]">TOUCH</span>
+        </h1>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <p className="font-mono text-2xl font-bold text-ink mb-8 border-l-8 border-soviet pl-4 max-w-md">
+              OPEN TO RESEARCH INTERNSHIPS, AGENTIC AI ROLES, AND PQC COLLABORATIONS.
+            </p>
+
+            <div className="space-y-6">
+              {socials.map(({ label, value, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between border-4 border-ink bg-paper p-6 shadow-[8px_8px_0px_0px_#E52E2D] hover:shadow-none hover:translate-y-1 hover:translate-x-1 transition-all"
+                >
+                  <div>
+                    <p className="font-mono text-xs text-soviet uppercase tracking-widest mb-1">{label}</p>
+                    <p className="font-display text-3xl text-ink uppercase">{value.replace('linkedin.com/in/', '').replace('github.com/', '')}</p>
+                  </div>
+                  <span className="text-4xl group-hover:translate-x-2 transition-transform">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-ink p-8 border-4 border-paper shadow-[8px_8px_0px_0px_#E52E2D] text-paper">
+            <h2 className="font-display text-4xl uppercase tracking-widest mb-8 border-b-4 border-soviet pb-2">Send Message</h2>
+            <p className="font-sans text-xl font-bold mb-8 leading-relaxed">
+              FOR URGENT INQUIRIES OR FORMAL PROPOSALS, PLEASE USE THE SECURE DIRECT CHANNEL BELOW.
+            </p>
+            <a
+              href="mailto:mayankrajeshhete@gmail.com?subject=Opportunity%20%7C%20Portfolio&body=Hi%20Mayank%2C%0A%0A"
+              className="block text-center bg-soviet text-paper border-4 border-paper font-display text-2xl uppercase tracking-widest px-8 py-6 hover:bg-paper hover:text-ink transition-all shadow-[8px_8px_0px_0px_#000000] hover:shadow-none"
+            >
+              COMPOSE EMAIL ↗
+            </a>
+
+            <div className="mt-12 pt-8 border-t-4 border-paper/20">
+              <p className="font-mono text-xs text-soviet uppercase tracking-widest mb-6">Status: Seeking</p>
+              <ul className="space-y-4">
+                {[
+                  'Research internships in AI/ML security',
+                  'AI/ML engineering roles at LLM teams',
+                  'PQC and quantum-security collaborations',
+                  'Open-source research partnerships',
+                ].map(item => (
+                  <li key={item} className="flex items-start gap-3 font-mono text-sm font-bold uppercase">
+                    <span className="text-soviet">›</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -1,17 +1,10 @@
 import { MetadataRoute } from 'next'
-import { createClient } from '@/lib/supabase/server'
-import type { NewsRow, ProjectRow } from '@/lib/supabase/database.types'
+import { getNews, getProjects } from '@/lib/content'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-  const supabase = await createClient()
 
-  const [nq, pq] = await Promise.all([
-    supabase.from('news').select('slug, updated_at').eq('published', true),
-    supabase.from('projects').select('slug, updated_at'),
-  ])
-  const news     = nq.data as Pick<NewsRow,    'slug' | 'updated_at'>[] | null
-  const projects = pq.data as Pick<ProjectRow, 'slug' | 'updated_at'>[] | null
+  const [news, projects] = await Promise.all([getNews(), getProjects()])
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl,                   lastModified: new Date(), changeFrequency: 'daily',   priority: 1 },
@@ -23,19 +16,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/contact`,      lastModified: new Date(), changeFrequency: 'yearly',   priority: 0.6 },
   ]
 
-  const newsRoutes: MetadataRoute.Sitemap = news?.map(n => ({
+  const newsRoutes: MetadataRoute.Sitemap = news.map(n => ({
     url: `${siteUrl}/news/${n.slug}`,
-    lastModified: new Date(n.updated_at),
+    lastModified: new Date(n.published_date),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
-  })) ?? []
+  }))
 
-  const projectRoutes: MetadataRoute.Sitemap = projects?.map(p => ({
+  const projectRoutes: MetadataRoute.Sitemap = projects.map(p => ({
     url: `${siteUrl}/projects/${p.slug}`,
-    lastModified: new Date(p.updated_at),
+    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
-  })) ?? []
+  }))
 
   return [...staticRoutes, ...newsRoutes, ...projectRoutes]
 }
